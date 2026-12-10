@@ -4,6 +4,8 @@
 
 EdgeCheck is a free, evidence-aware reviewer for trading strategies across stocks, ETFs, currencies, commodities, crypto, derivatives, and other markets. Describe the rules in your own words, add trade evidence or a strategy screenshot, and receive a cautious verdict, unknowns, and practical ways to improve the testing process.
 
+Evidence can be entered directly or attached from the user's device as multiple PDFs, TXT, CSV, Markdown, JSON, LOG, or image files. Text PDFs are extracted in the browser; image-only PDF pages are rendered locally for the vision model. The review shows an input-coverage line and a rule-by-rule readback so users can spot missing details.
+
 ## Run locally
 
 1. Install Node.js 18.17 or newer.
@@ -18,8 +20,10 @@ The AI runs in each visitor's browser using WebLLM and WebGPU; no paid AI accoun
 - Separates supplied evidence from unresolved questions.
 - Suggests testable improvements, such as out-of-sample validation and accounting for fees and slippage.
 - Accepts an optional strategy screenshot or chart image for local vision analysis.
+- Accepts multiple evidence files and extracts text from PDFs locally; scanned pages are sent to the in-browser vision model as images.
 - Lets users paste a copied image directly into the strategy box, choose an image file, or drag an image onto the box.
 - Interprets common spelling mistakes and processes long descriptions in sections.
+- Reports which evidence files/pages were processed and summarizes the rules it understood.
 - Includes an illustrative Bitcoin breakout strategy and hypothetical paper trade that can be loaded into the form.
 - Uses authenticity labels carefully: Unverified, Supported by supplied evidence, or Contradicted by supplied evidence. Text analysis alone cannot prove that a person or strategy is real or fake.
 
@@ -31,6 +35,7 @@ The free-form instrument field accepts any market or company, but EdgeCheck does
 
 - Single-page responsive dashboard with a trade journal, equity curve, and heuristic performance metrics.
 - WebLLM runs Qwen3 4B text review and Phi 3.5 Vision image review in the browser through WebGPU.
+- Mozilla PDF.js extracts PDF text and renders scanned pages locally before browser-side review.
 - Vercel serves the static app; no server-side AI provider, secret key, paid inference API, or database is used.
 - `server.js` provides the small local static-file server used by `npm start`.
 
