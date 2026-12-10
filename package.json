@@ -1,0 +1,12 @@
+{
+  "name": "edgecheck-strategy-lab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "An evidence-aware AI strategy reviewer for multi-market trading ideas.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
