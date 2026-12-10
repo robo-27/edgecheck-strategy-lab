@@ -2,7 +2,7 @@
 
 **Public demo:** https://edgecheck-strategy-lab.vercel.app
 
-EdgeCheck is a free, evidence-aware reviewer for trading strategies across stocks, ETFs, currencies, commodities, crypto, derivatives, and other markets. Describe the rules, add evidence, and receive a cautious verdict, unknowns, and practical ways to improve the testing process.
+EdgeCheck is a free, evidence-aware reviewer for trading strategies across stocks, ETFs, currencies, commodities, crypto, derivatives, and other markets. Describe the rules in your own words, add trade evidence or a strategy screenshot, and receive a cautious verdict, unknowns, and practical ways to improve the testing process.
 
 ## Run locally
 
@@ -10,13 +10,15 @@ EdgeCheck is a free, evidence-aware reviewer for trading strategies across stock
 2. Run `./start.sh` from this project folder (or run `npm start`).
 3. Open http://localhost:3000.
 
-The AI runs in each visitor's browser using WebLLM and WebGPU; no paid AI account or API key is required. The first AI review downloads the Qwen3 0.6B browser model (about 1.4 GB). The browser caches the model for later visits. A current WebGPU-compatible browser and an internet connection are required for the initial download. Strategy descriptions and journal data are processed in the browser and are not sent to an EdgeCheck server. The local trade journal is saved in browser local storage.
+The AI runs in each visitor's browser using WebLLM and WebGPU; no paid AI account or API key is required. A text review downloads the Qwen3 4B model (about 3.4 GB); an image review uses the Phi 3.5 Vision model (about 4.4 GB). The browser caches model files for later visits. A current WebGPU-compatible browser and an internet connection are required for the initial download. There is no character cap on the strategy or evidence fields; long text is reviewed in parts. Strategy descriptions, uploaded images, and journal data are processed in the browser and are not sent to an EdgeCheck server. The local trade journal is saved in browser local storage.
 
 ## What the review does
 
 - Gives a conservative verdict: Promising, Mixed, High risk, or Insufficient evidence.
 - Separates supplied evidence from unresolved questions.
 - Suggests testable improvements, such as out-of-sample validation and accounting for fees and slippage.
+- Accepts an optional strategy screenshot or chart image for local vision analysis.
+- Interprets common spelling mistakes and processes long descriptions in sections.
 - Uses authenticity labels carefully: Unverified, Supported by supplied evidence, or Contradicted by supplied evidence. Text analysis alone cannot prove that a person or strategy is real or fake.
 
 ## Boundaries
@@ -26,7 +28,7 @@ The free-form instrument field accepts any market or company, but EdgeCheck does
 ## Implementation
 
 - Single-page responsive dashboard with a trade journal, equity curve, and heuristic performance metrics.
-- WebLLM runs the Qwen3 0.6B quantized model in the browser through WebGPU.
+- WebLLM runs Qwen3 4B text review and Phi 3.5 Vision image review in the browser through WebGPU.
 - Vercel serves the static app; no server-side AI provider, secret key, paid inference API, or database is used.
 - `server.js` provides the small local static-file server used by `npm start`.
 
