@@ -4,7 +4,7 @@
 
 EdgeCheck is a free, evidence-aware reviewer for trading strategies across stocks, ETFs, currencies, commodities, crypto, derivatives, and other markets. Describe the rules in your own words, add trade evidence or a strategy screenshot, and receive a cautious verdict, unknowns, and practical ways to improve the testing process.
 
-Evidence can be entered directly or attached from the user's device as multiple PDFs, TXT, CSV, Markdown, JSON, LOG, or image files. Text PDFs are extracted in the browser; image-only PDF pages are rendered locally for the vision model. The review shows an input-coverage line and a rule-by-rule readback so users can spot missing details.
+Evidence can be entered directly or attached from the user's device as multiple PDFs, TXT, CSV, Markdown, JSON, LOG, or image files. PDF text is extracted in the browser and every page is also rendered locally for visual review of charts and diagrams. The review shows an input-coverage line and a rule-by-rule readback so users can spot missing details.
 
 ## Run locally
 
