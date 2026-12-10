@@ -18,7 +18,9 @@ The AI runs in each visitor's browser using WebLLM and WebGPU; no paid AI accoun
 - Separates supplied evidence from unresolved questions.
 - Suggests testable improvements, such as out-of-sample validation and accounting for fees and slippage.
 - Accepts an optional strategy screenshot or chart image for local vision analysis.
+- Lets users paste a copied image directly into the strategy box, choose an image file, or drag an image onto the box.
 - Interprets common spelling mistakes and processes long descriptions in sections.
+- Includes an illustrative Bitcoin breakout strategy and hypothetical paper trade that can be loaded into the form.
 - Uses authenticity labels carefully: Unverified, Supported by supplied evidence, or Contradicted by supplied evidence. Text analysis alone cannot prove that a person or strategy is real or fake.
 
 ## Boundaries
